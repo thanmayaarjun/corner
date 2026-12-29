@@ -1,0 +1,1 @@
+export const Loading = ({ label = 'Loading' }: { label?: string }) => <div className="loading" role="status"><span className="loading__cubes" aria-hidden="true"><i /><i /><i /></span><span className="sr-only">{label}</span></div>;
