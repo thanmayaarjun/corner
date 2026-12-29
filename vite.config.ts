@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
@@ -42,9 +43,14 @@ function legalCheck(): Plugin {
   };
 }
 
+/** `npm run preview` sends the same security headers as the live site, so a blocked file shows up before publishing. */
+const hosting = JSON.parse(readFileSync(resolve(import.meta.dirname, 'vercel.json'), 'utf8')) as { headers: { headers: { key: string; value: string }[] }[] };
+const securityHeaders = Object.fromEntries(hosting.headers[0].headers.map((h) => [h.key, h.value]));
+
 export default defineConfig({
   plugins: [react(), thumbnailBake(), legalCheck()],
   resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
   server: { port: 5173 },
+  preview: { headers: securityHeaders },
   build: { chunkSizeWarningLimit: 900 },
 });

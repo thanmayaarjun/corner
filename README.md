@@ -45,6 +45,8 @@ Then open http://localhost:5173.
 1. The site expects to be at the root of its address, not in a subfolder.
 2. The host must serve `index.html` for unknown paths, so direct links work.
 
+On Vercel, `vercel.json` handles the second one and sends the security headers. On another host, copy both from that file.
+
 Before publishing, fill in `src/shared/data/legal.ts`. The Privacy Policy, Terms and Accessibility Statement are marked as drafts until you do, and they should be read by a lawyer.
 
 ## How it's made

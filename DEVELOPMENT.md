@@ -149,4 +149,6 @@ A `.corner` file is JSON:
 
 ## Hosting
 
-This is a single-page app, so the host must serve `index.html` for unknown paths. Vite's dev and preview servers already do.
+This is a single-page app, so the host must serve `index.html` for unknown paths. Vite's dev and preview servers already do, and `vercel.json` does it on Vercel. Paths under `assets/` and `thumbnails/`, and any path ending in a file extension, still return a real 404.
+
+`vercel.json` also sends the security headers. The Content Security Policy only allows files from the site itself, so an outside script, font or image is blocked until its address is added there, including anything listed in `OPTIONAL_SCRIPTS`. `npm run preview` sends the same headers; the dev server doesn't.
