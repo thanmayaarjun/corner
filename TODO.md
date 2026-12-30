@@ -84,6 +84,11 @@ Replaces the planned online community, by choice: no database, no login, nothing
 - [x] The homepage opens at night
 - [x] Building prompts and the list of world kinds removed from the homepage
 
+## Done: simpler way in
+
+- [x] The homepage is one screen: the room, the name and two buttons
+- [x] Two quick picks, room then colors, lead from there to the editor
+
 ## Before publishing
 
 - [ ] Fill in `src/shared/data/legal.ts`

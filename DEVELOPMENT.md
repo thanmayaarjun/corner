@@ -31,6 +31,8 @@ src/
 
 `website/` never imports `game/`, except for two things it loads only when needed: the homepage hero's `RoomView`, after a pre-rendered image, and the character dialog in Settings.
 
+The way in is `/` (one screen), `/start` (furnished or empty), `/start/:room` (colors), then `/editor/new`. The first three hide the site header and footer, so they carry their own links.
+
 ## Decisions
 
 - **Plain Three.js instead of React Three Fiber.** `RoomEngine` receives whole documents through `setWorld()` and rebuilds only what changed. UI renders never touch the frame loop, and disposal is explicit.

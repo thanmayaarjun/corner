@@ -36,7 +36,7 @@ button { cursor: pointer; }
 .button--plain { --focus: var(--rose); background: var(--sky); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(64 34 46 / .18); } .button--plain:hover { background: color-mix(in srgb, var(--sky), var(--wine) 14%); }
 .button--danger { --focus: var(--cream); background: var(--rose); } .button--danger:hover { background: var(--wine); }
 /* Rose gets lost on the dark colors, so the main button turns sky there. */
-:is(.nav, .topbar, .shelf, .finale, .finish, .editor--message, .hero[data-dark=true]) .button--main { --focus: var(--cocoa); background: var(--sky); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(64 34 46 / .3); } :is(.nav, .topbar, .shelf, .finale, .finish, .editor--message, .hero[data-dark=true]) .button--main:hover { background: var(--cream); }
+:is(.nav, .topbar, .start, .finish, .editor--message, .landing[data-dark=true]) .button--main { --focus: var(--cocoa); background: var(--sky); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(64 34 46 / .3); } :is(.nav, .topbar, .start, .finish, .editor--message, .landing[data-dark=true]) .button--main:hover { background: var(--cream); }
 .button--large { min-height: 58px; padding: 0 30px; font-size: var(--step-3); --s: 4px; } .button--small { min-height: 36px; padding: 0 14px; font-size: .9375rem; }
 .button:disabled { opacity: .5; cursor: default; }
 .icon-button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; flex: none; } .icon-button:hover { background: rgb(140 47 79 / .16); }

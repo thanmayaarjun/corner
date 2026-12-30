@@ -10,6 +10,7 @@ const routes: RouteObject[] = [
     element: <WebsiteLayout />, errorElement: <ErrorPage />, hydrateFallbackElement: <Loading />,
     children: [
       { index: true, lazy: () => import('@/website/pages/HomePage') },
+      { path: 'start/:room?', lazy: () => import('@/website/pages/StartPage') },
       { path: 'explore', lazy: () => import('@/website/pages/ExplorePage') },
       { path: 'worlds', lazy: () => import('@/website/pages/MyWorldsPage') },
       // Pages that existed before the site dropped accounts.

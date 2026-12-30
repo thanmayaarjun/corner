@@ -1,58 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { assetThumbnail, getSample, worldThumbnail, type SampleWorld } from '@/shared/data/samples';
+import { Wordmark } from '@/shared/components/Wordmark';
 import { useTitle } from '@/shared/hooks';
 import { HeroRoom, HOURS, OPENING_HOUR } from '../components/HeroRoom';
-import { WorldCard } from '../components/WorldCard';
 
-const pick = (...ids: string[]) => ids.map((id) => getSample(`sample-${id}`)!);
-const FEATURED = pick('toadstool-hollow', 'train-loft', 'ember-den');
-const COZY = pick('midnight-study', 'clover-bedroom', 'copper-kitchen');
-const CURIOUS = pick('pocket-change', 'five-switches', 'mosswater');
-const SHELF = ['lamp-mushroom', 'sofa-loveseat', 'plant-monstera', 'bed-car', 'jukebox', 'record-player', 'cat-tree', 'bookcase-ladder', 'door-arch', 'tree-blossom', 'chest', 'desk-gaming', 'chair-cat', 'pizza-oven', 'teleporter', 'piano-grand', 'claw-machine', 'chair-egg', 'drum-kit', 'glow-crystal', 'bathtub-claw', 'plant-bonsai', 'bed-mushroom', 'throne'];
+/** Left %, top %, size in pixels. */
+const STARS = [[7, 16, 4], [15, 44, 3], [21, 9, 3], [11, 72, 3], [30, 26, 2], [88, 30, 4], [80, 12, 3], [93, 58, 3], [72, 22, 2], [84, 78, 2], [5, 90, 2], [95, 88, 3]];
 
-const Row = ({ sample: { world, category } }: { sample: SampleWorld }) => (
-  <li><Link className="mini" to={`/play/${world.id}`}><img className="stepped" src={worldThumbnail(world.id)} alt="" width={132} height={99} loading="lazy" /><span><strong>{world.name}</strong><small>{category}</small></span></Link></li>
-);
-
+/** One screen: the room, the name, and the way in. */
 export function Component() {
   useTitle();
   const [hour, setHour] = useState(OPENING_HOUR);
   return (
-    <>
-      <section className="hero" data-dark={hour.dark} style={{ background: hour.background }}>
-        <HeroRoom hour={hour} />
-        <div className="hero__copy">
-          <h1>A world of your own.</h1>
-          <p>Build tiny worlds, turn them into games, and walk around inside. No sign-up needed.</p>
-          <div className="hero__actions"><Link className="button button--main button--large stepped" to="/editor/new">Start Creating</Link><Link className="button button--quiet button--large stepped" to="/explore">Explore Worlds</Link></div>
-        </div>
-        <fieldset className="hours stepped"><legend className="sr-only">Time of day in the room</legend>
-          {HOURS.map((h) => <label key={h.id}><input type="radio" name="hour" checked={h === hour} onChange={() => setHour(h)} /><span>{h.name}</span></label>)}
-        </fieldset>
-      </section>
-
-      <section className="section-block">
-        <header className="heading"><h2>Worlds to explore</h2><Link to="/explore">See every world</Link></header>
-        <div className="featured">{FEATURED.map((s, i) => <WorldCard key={s.world.id} sample={s} large={i === 0} />)}</div>
-      </section>
-
-      <section className="shelf">
-        <div className="shelf__copy"><h2>Beds, bookcases, toadstools, teleporters.</h2><p>Every object is built from the same little cubes, so anything looks right next to anything else.</p><Link className="button button--main stepped" to="/editor/new">Open the collection</Link></div>
-        <ul className="shelf__things" aria-hidden="true">{SHELF.map((id) => <li key={id}><img src={assetThumbnail(id)} alt="" width={128} height={128} loading="lazy" /></li>)}</ul>
-      </section>
-
-      <section className="section-block">
-        <div className="columns">
-          <div><h2>Rooms to settle into</h2><ul className="minis">{COZY.map((s) => <Row key={s.world.id} sample={s} />)}</ul></div>
-          <div><h2>Places to play</h2><ul className="minis">{CURIOUS.map((s) => <Row key={s.world.id} sample={s} />)}</ul></div>
-        </div>
-      </section>
-
-      <section className="finale">
-        <img src={worldThumbnail('sample-toadstool-hollow')} alt="" width={1200} height={900} loading="lazy" />
-        <div><h2>Your imagination has somewhere to go.</h2><Link className="button button--main button--large stepped" to="/editor/new">Create Your First World</Link></div>
-      </section>
-    </>
+    <div className="landing" data-dark={hour.dark} style={{ background: hour.background }}>
+      {hour.id === 'night' && <svg className="landing__stars" aria-hidden="true" shapeRendering="crispEdges">{STARS.map(([x, y, s]) => <svg key={`${x}-${y}`} x={`${x}%`} y={`${y}%`} width={s * 5} height={s * 5} viewBox="0 0 5 5"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2z" fill="currentColor" /></svg>)}</svg>}
+      <fieldset className="hours stepped"><legend className="sr-only">Time of day in the room</legend>
+        {HOURS.map((h) => <label key={h.id}><input type="radio" name="hour" checked={h === hour} onChange={() => setHour(h)} /><span>{h.name}</span></label>)}
+      </fieldset>
+      <HeroRoom hour={hour} />
+      <h1><Wordmark height={84} /></h1>
+      <p>Build a tiny world and walk around inside.</p>
+      <div className="landing__actions"><Link className="button button--main button--large stepped" to="/start">Start building</Link><Link className="button button--quiet button--large stepped" to="/explore">Explore worlds</Link></div>
+      <nav className="landing__links" aria-label="More"><Link to="/worlds">My Worlds</Link><Link to="/settings">Settings</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/accessibility">Accessibility</Link></nav>
+    </div>
   );
 }
