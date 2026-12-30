@@ -22,7 +22,7 @@ export function Component() {
       <h2>Cookies and analytics</h2>
       {OPTIONAL_SCRIPTS.length === 0
         ? <p>We don’t set cookies or use analytics. The settings above are stored because you chose them, which doesn’t need consent. If we ever add analytics or another optional tool, it will stay off until you agree to it.</p>
-        : <><p>These optional tools stay off until you agree to them. Your answer is stored in your browser under “corner-consent” for one year. You can change it in <Link to="/settings#privacy">Settings</Link>.</p><ul>{OPTIONAL_SCRIPTS.map((s) => <li key={s.id}><strong>{s.name}</strong> from {s.provider}. {s.purpose}</li>)}</ul></>}
+        : <><p>These optional tools stay off until you agree to them. Your answer is stored in your browser under “corner-consent” for one year. You can change it in <Link viewTransition to="/settings#privacy">Settings</Link>.</p><ul>{OPTIONAL_SCRIPTS.map((s) => <li key={s.id}><strong>{s.name}</strong> from {s.provider}. {s.purpose}</li>)}</ul></>}
       <p>We don’t show ads. We also honor the Global Privacy Control signal from your browser.</p>
 
       <h2>If you are in the EEA, UK or Switzerland</h2>

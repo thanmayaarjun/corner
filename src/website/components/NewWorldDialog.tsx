@@ -16,7 +16,7 @@ export function NewWorldDialog({ onClose }: { onClose: () => void }) {
       <form className="new-world" onSubmit={(e) => {
         e.preventDefault();
         const q = new URLSearchParams({ theme, ...(name.trim() && { name: name.trim() }), ...(start === 'empty' && { from: 'empty' }) });
-        void navigate(`/editor/new?${q}`);
+        void navigate(`/editor/new?${q}`, { viewTransition: true });
       }}>
         <label className="field">Name<input className="input" value={name} maxLength={60} placeholder="Untitled world" autoFocus onChange={(e) => setName(e.target.value)} /></label>
         <fieldset className="starts"><legend>Start with</legend>
@@ -24,7 +24,7 @@ export function NewWorldDialog({ onClose }: { onClose: () => void }) {
           <label><input type="radio" name="start" checked={start === 'empty'} onChange={() => setStart('empty')} /><span><EmptyRoom theme={t} />An empty room</span></label>
         </fieldset>
         <label className="field">Color theme<select className="input" value={theme} onChange={(e) => setTheme(e.target.value)}>{THEMES.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-        <div className="dialog__actions"><button type="button" className="button button--plain stepped" onClick={onClose}>Cancel</button><button className="button button--main stepped">Create world</button></div>
+        <div className="dialog__actions"><button type="button" className="button button--plain soft" onClick={onClose}>Cancel</button><button className="button button--main soft">Create world</button></div>
       </form>
     </Dialog>
   );

@@ -13,7 +13,7 @@ export function EditorSettings({ onClose, onDownload, onPicture }: { onClose: ()
       <label className="field">Graphics<select className="input" value={quality} onChange={(e) => set({ quality: e.target.value as typeof quality })}><option value="auto">Automatic</option><option value="high">High: soft shadows and glow</option><option value="low">Low: fastest</option></select><small>Automatic steps down if the view starts to stutter.</small></label>
       <SoundField />
       <ShortcutField />
-      <div className="field">Keep a copy<div className="copies"><button className="button button--plain stepped" onClick={onDownload}><Icon name="download" />Download world</button><button className="button button--plain stepped" onClick={onPicture}><Icon name="picture" />Save a picture</button></div><small>Worlds aren’t saved when you leave. A downloaded one can be opened again from My Worlds, in any browser.</small></div>
+      <div className="field">Keep a copy<div className="copies"><button className="button button--plain soft" onClick={onDownload}><Icon name="download" />Download world</button><button className="button button--plain soft" onClick={onPicture}><Icon name="picture" />Save a picture</button></div><small>Worlds aren’t saved when you leave. A downloaded one can be opened again from My Worlds, in any browser.</small></div>
       <div><h3 className="keys__title">Controls</h3><dl className="keys">{KEYS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
     </Dialog>
   );

@@ -8,8 +8,8 @@ export function ConsentBanner() {
   if (!asking) return null;
   return (
     <section className="consent" aria-label="Cookie choices">
-      <div><h2>May we use optional cookies?</h2><p>{OPTIONAL_SCRIPTS.map((s) => s.purpose).join(' ')} The site works the same either way. <Link to="/privacy">Privacy Policy</Link></p></div>
-      <div className="consent__actions"><button className="button button--plain stepped" onClick={() => choose([])}>No, thanks</button><button className="button button--plain stepped" onClick={() => choose(OPTIONAL_SCRIPTS.map((s) => s.id))}>Yes, allow</button><Link className="consent__more" to="/settings#privacy">Choose one by one</Link></div>
+      <div><h2>May we use optional cookies?</h2><p>{OPTIONAL_SCRIPTS.map((s) => s.purpose).join(' ')} The site works the same either way. <Link viewTransition to="/privacy">Privacy Policy</Link></p></div>
+      <div className="consent__actions"><button className="button button--plain soft" onClick={() => choose([])}>No, thanks</button><button className="button button--plain soft" onClick={() => choose(OPTIONAL_SCRIPTS.map((s) => s.id))}>Yes, allow</button><Link viewTransition className="consent__more" to="/settings#privacy">Choose one by one</Link></div>
     </section>
   );
 }

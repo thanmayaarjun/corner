@@ -36,7 +36,7 @@ export function Component() {
       <p>We may change or close the site. If we change these terms, we will update this page and the date at the top, and the new terms apply from then on. If part of them can’t be enforced, the rest still applies.</p>
 
       <h2>Contact</h2>
-      <p>Contact us at <Contact />. See also the <Link to="/privacy">Privacy Policy</Link>.</p>
+      <p>Contact us at <Contact />. See also the <Link viewTransition to="/privacy">Privacy Policy</Link>.</p>
     </LegalPage>
   );
 }

@@ -1,4 +1,5 @@
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/shared/components/Icon';
 import { assetThumbnail } from '@/shared/data/samples';
 import { ASSET_CATEGORIES, ASSETS } from '../objects/registry';
@@ -34,7 +35,7 @@ export const ObjectLibrary = memo(function ObjectLibrary({ onClose, onPick }: { 
   };
 
   return (
-    <aside className="panel panel--left stepped" aria-label="Things">
+    <aside className="panel panel--left soft" aria-label="Things">
       <header className="panel__head"><h2>Things</h2><button className="icon-button" aria-label="Close things panel" onClick={onClose}><Icon name="close" /></button></header>
       <div className="search">
         <Icon name="search" size={18} />
@@ -67,7 +68,7 @@ export const ObjectLibrary = memo(function ObjectLibrary({ onClose, onPick }: { 
         ))}
         {!results.length && <p className="things__none">Nothing called “{query}” yet. Try “lamp”, “rug” or “plant”.</p>}
       </div>
-      {tip && <span className="tip" style={{ left: tip.x, top: tip.y }}>{tip.name}</span>}
+      {tip && createPortal(<span className="tip" style={{ left: tip.x, top: tip.y }}>{tip.name}</span>, document.body)}
     </aside>
   );
 });

@@ -27,7 +27,7 @@ export function RoomInspector({ world, onClose }: { world: World; onClose: () =>
     change('theme', { themeId: id, background, leftWall, rightWall, floor });
   };
   return (
-    <aside className="panel panel--right stepped" aria-label="Room settings">
+    <aside className="panel panel--right soft" aria-label="Room settings">
       <header className="panel__head"><h2>Room</h2><button className="icon-button" aria-label="Close room panel" onClick={onClose}><Icon name="close" /></button></header>
       <div className="panel__scroll">
         <Choice label="Color theme" value={env.themeId ?? 'custom'} onChange={applyTheme} options={[...(env.themeId ? [] : [{ id: 'custom', name: 'Custom' }]), ...THEMES]} />

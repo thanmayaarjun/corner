@@ -36,7 +36,7 @@ export function Component() {
       <p className="sr-only" role="status">{results.length} worlds</p>
       {results.length
         ? <div className={browsing ? 'grid grid--lead' : 'grid'}>{results.map((s, i) => <WorldCard key={s.world.id} sample={s} large={browsing && i === 0} />)}</div>
-        : <div className="empty"><h2>No worlds match that</h2><p>Try a thing you’d find in a room, like “cat” or “train”.</p><button className="button stepped" onClick={() => setParams({}, { replace: true })}>Clear search</button></div>}
+        : <div className="empty"><h2>No worlds match that</h2><p>Try a thing you’d find in a room, like “cat” or “train”.</p><button className="button soft" onClick={() => setParams({}, { replace: true })}>Clear search</button></div>}
     </div>
   );
 }

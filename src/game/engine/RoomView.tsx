@@ -44,7 +44,7 @@ export default function RoomView({ world, label, onReady, quality = 'auto', show
 
   return (
     <div ref={host} className="room-view">
-      {failed && <div className="room-view__error" role="alert"><p>The 3D view couldn’t start. Check that WebGL and hardware acceleration are turned on in this browser.</p><button className="button stepped" onClick={() => { setFailed(false); setAttempt((a) => a + 1); }}>Try again</button></div>}
+      {failed && <div className="room-view__error" role="alert"><p>The 3D view couldn’t start. Check that WebGL and hardware acceleration are turned on in this browser.</p><button className="button soft" onClick={() => { setFailed(false); setAttempt((a) => a + 1); }}>Try again</button></div>}
     </div>
   );
 }

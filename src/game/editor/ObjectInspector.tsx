@@ -49,7 +49,7 @@ export function ObjectInspector({ objects, tools, onClose }: { objects: WorldObj
   }
 
   return (
-    <aside className="panel panel--right panel--object stepped" aria-label="Selection">
+    <aside className="panel panel--right panel--object soft" aria-label="Selection">
       <header className="panel__head">
         {one
           ? <div className="panel__title"><input aria-label="Object name" value={one.name ?? def?.name ?? ''} maxLength={60} onChange={(e) => edit('name', () => ({ name: e.target.value }))} onBlur={(e) => { if (!e.target.value.trim()) edit('name', () => ({ name: undefined })); }} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} /><small>{def ? `${def.category}${one.name && one.name !== def.name ? `, based on ${def.name}` : ''}` : 'Made with a newer version, so it can’t be drawn here'}</small></div>

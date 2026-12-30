@@ -90,6 +90,12 @@ Replaces the planned online community, by choice: no database, no login, nothing
 - [x] Two quick picks, room then colors, lead from there to the editor
 - [x] New five-color palette: Crystal Blue, Beet Red, Sea Pink, Lemon Icing and Rum Raisin
 
+## Done: glass look
+
+- [x] Frosted glass for bars, cards, panels and dialogs, with glossy spheres behind it
+- [x] Screens fade into each other, cards glide in, and buttons respond softly
+- [x] Reduced motion switches the movement off, and reduced transparency makes the glass solid
+
 ## Before publishing
 
 - [ ] Fill in `src/shared/data/legal.ts`

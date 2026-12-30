@@ -10,7 +10,7 @@ export function Component() {
       <ul>
         <li>Every page, the editor and Play can be used with a keyboard. In Play, press Tab to reach a list of things you can use.</li>
         <li>Changes in the editor are announced to screen readers.</li>
-        <li><Link to="/settings">Settings</Link> can reduce motion, turn sound off and turn off single-letter shortcuts.</li>
+        <li><Link viewTransition to="/settings">Settings</Link> can reduce motion, turn sound off and turn off single-letter shortcuts.</li>
         <li>Text and controls are designed to meet the contrast level for AA.</li>
       </ul>
 

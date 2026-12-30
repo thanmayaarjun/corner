@@ -61,10 +61,10 @@ export function Component() {
     return () => clearTimeout(timer);
   }, [message]);
 
-  if (problem) return <main className="editor editor--message"><h1>This world is gone</h1><p>{problem}</p><div className="dialog__actions"><Link className="button button--main stepped" to="/worlds">Go to My Worlds</Link></div></main>;
+  if (problem) return <main className="editor editor--message"><h1>This world is gone</h1><p>{problem}</p><div className="dialog__actions"><Link viewTransition className="button button--main soft" to="/worlds">Go to My Worlds</Link></div></main>;
   if (!world) return <main className="editor"><Loading label="Opening world" /></main>;
   // location.key is "default" on a direct visit, when there is nothing to go back to.
-  const exit = () => { if (location.key === 'default') navigate(sample ? '/explore' : '/worlds'); else navigate(-1); };
+  const exit = () => { if (location.key === 'default') navigate(sample ? '/explore' : '/worlds', { viewTransition: true }); else navigate(-1); };
   const follow = () => { session.current?.setFollowing(!following); setFollowing(!following); };
   const again = () => { begin(); engine.current?.resetCamera(); };
   const useKey = letterKeys ? 'E' : 'Enter';
@@ -73,29 +73,29 @@ export function Component() {
     <main className="editor editor--play" style={panelTheme(world.environment.background)}>
       <RoomView play key={world.id} world={world} quality={quality} reducedMotion={reducedMotion} onReady={onReady} label={`${world.name}. ${hint}`} />
       <header className="playbar">
-        <button className="button button--small stepped" title="Exit" onClick={exit}><Icon name="back" size={18} /><span>Exit</span></button>
+        <button className="button button--small soft" title="Exit" onClick={exit}><Icon name="back" size={18} /><span>Exit</span></button>
         <div className="playbar__end">
-          {view && view.total > 0 && <p className="tally stepped" aria-live="polite"><span className="sr-only">Collected </span>{view.collected}<span aria-hidden="true"> / </span><span className="sr-only"> of </span>{view.total}</p>}
-          {view?.walking && <button className="button button--small stepped" aria-pressed={following} title={following ? 'See the whole room' : 'Follow the character'} onClick={follow}><Icon name={following ? 'room' : 'person'} size={18} /><span>{following ? 'Whole room' : 'Follow'}</span></button>}
-          {view?.walking && <button className="button button--small stepped" aria-haspopup="dialog" title="Change your character" onClick={() => setDressing(true)}><Icon name="shirt" size={18} /><span>Character</span></button>}
-          <button className="button button--small stepped" title="Start again" onClick={again}><Icon name="restart" size={18} /><span>Start again</span></button>
-          <button className="button button--small stepped" aria-pressed={!muted} aria-label="Sound" title={muted ? 'Turn sound on' : 'Turn sound off'} onClick={() => set({ muted: !muted })}><Icon name={muted ? 'soundOff' : 'sound'} size={18} /></button>
+          {view && view.total > 0 && <p className="tally soft" aria-live="polite"><span className="sr-only">Collected </span>{view.collected}<span aria-hidden="true"> / </span><span className="sr-only"> of </span>{view.total}</p>}
+          {view?.walking && <button className="button button--small soft" aria-pressed={following} title={following ? 'See the whole room' : 'Follow the character'} onClick={follow}><Icon name={following ? 'room' : 'person'} size={18} /><span>{following ? 'Whole room' : 'Follow'}</span></button>}
+          {view?.walking && <button className="button button--small soft" aria-haspopup="dialog" title="Change your character" onClick={() => setDressing(true)}><Icon name="shirt" size={18} /><span>Character</span></button>}
+          <button className="button button--small soft" title="Start again" onClick={again}><Icon name="restart" size={18} /><span>Start again</span></button>
+          <button className="button button--small soft" aria-pressed={!muted} aria-label="Sound" title={muted ? 'Turn sound on' : 'Turn sound off'} onClick={() => set({ muted: !muted })}><Icon name={muted ? 'soundOff' : 'sound'} size={18} /></button>
           {sample
-            ? <Link className="button button--main button--small stepped" to={`/editor/new?from=${world.id}`}>Remix<span> this world</span></Link>
-            : <Link className="button button--main button--small stepped" to={`/editor/${world.id}`} replace><Icon name="edit" size={18} />Edit</Link>}
+            ? <Link viewTransition className="button button--main button--small soft" to={`/editor/new?from=${world.id}`}>Remix<span> this world</span></Link>
+            : <Link viewTransition className="button button--main button--small soft" to={`/editor/${world.id}`} replace><Icon name="edit" size={18} />Edit</Link>}
         </div>
       </header>
-      {view && view.usable.length > 0 && <nav ref={list} className="usable stepped" aria-label="Things you can use"><h2>Things you can use</h2><ul>{view.usable.map((u) => <li key={u.id}><button onClick={() => { usedFromList.current = true; session.current?.act(u.id); }}>{u.name}</button></li>)}</ul></nav>}
+      {view && view.usable.length > 0 && <nav ref={list} className="usable soft" aria-label="Things you can use"><h2>Things you can use</h2><ul>{view.usable.map((u) => <li key={u.id}><button onClick={() => { usedFromList.current = true; session.current?.act(u.id); }}>{u.name}</button></li>)}</ul></nav>}
       {view?.started && <h1 className="sr-only">{world.name}</h1>}
       {!view?.started && <footer className="playinfo"><h1>{world.name}</h1>{world.description && <p>{world.description}</p>}<p className="playinfo__hint">{hint}</p></footer>}
       <div className="speech" aria-live="polite">
-        {message ? <button key={message.id} className="speech__box stepped" title="Close" onClick={() => session.current?.dismiss()}>{message.text}</button>
+        {message ? <button key={message.id} className="speech__box soft" title="Close" onClick={() => session.current?.dismiss()}>{message.text}</button>
           : view?.prompt && !view.finished && !touch && <p className="speech__prompt"><kbd>{useKey}</kbd>{view.prompt}</p>}
       </div>
-      {view?.finished && <section className="finish stepped" role="dialog" aria-label="Finished">
+      {view?.finished && <section className="finish soft" role="dialog" aria-label="Finished">
         <h2>{view.finished.text}</h2>
         <p>{clock(view.finished.seconds)}{view.total > 0 && `, ${view.collected} of ${view.total} collected`}</p>
-        <div><button className="button button--main stepped" autoFocus onClick={again}>Play again</button><button className="button stepped" onClick={exit}>Exit</button></div>
+        <div><button className="button button--main soft" autoFocus onClick={again}>Play again</button><button className="button soft" onClick={exit}>Exit</button></div>
       </section>}
       {dressing && <Suspense fallback={null}><CharacterDialog onClose={() => setDressing(false)} /></Suspense>}
     </main>

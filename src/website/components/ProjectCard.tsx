@@ -9,12 +9,12 @@ export function ProjectCard({ project: p, onRename, onDuplicate, onDownload, onD
   const image = url ? <img src={url} alt="" width={800} height={600} /> : <span className="world__blank" />;
   return (
     <article className="world">
-      <Link className="world__view stepped" to={`/editor/${p.id}`} style={{ background: p.background }} aria-label={`Edit ${p.name}`}>{image}<span className="world__go">Edit</span></Link>
+      <Link viewTransition className="world__view soft" to={`/editor/${p.id}`} style={{ background: p.background }} aria-label={`Edit ${p.name}`}>{image}<span className="world__go">Edit</span></Link>
       <div className="world__text">
         <h3>{p.name}</h3>
         <p className="world__meta"><span>Edited {timeAgo(p.modifiedAt)}</span><span>{p.objectCount} {p.objectCount === 1 ? 'object' : 'objects'}</span></p>
         <div className="world__actions">
-          <Link className="button button--small stepped" to={`/editor/${p.id}`}>Edit</Link><Link className="button button--small button--plain stepped" to={`/play/${p.id}`}>Play</Link>
+          <Link viewTransition className="button button--small soft" to={`/editor/${p.id}`}>Edit</Link><Link viewTransition className="button button--small button--plain soft" to={`/play/${p.id}`}>Play</Link>
           {onRename && <button className="icon-button" aria-label={`Rename ${p.name}`} title="Rename" onClick={onRename}><Icon name="edit" /></button>}
           {onDuplicate && <button className="icon-button" aria-label={`Duplicate ${p.name}`} title="Duplicate" onClick={onDuplicate}><Icon name="copy" /></button>}
           {onDownload && <button className="icon-button" aria-label={`Download ${p.name}`} title="Download" onClick={onDownload}><Icon name="download" /></button>}

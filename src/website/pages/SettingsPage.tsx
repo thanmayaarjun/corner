@@ -19,7 +19,7 @@ export function Component() {
       <div className="settings">
         <label className="field">3D graphics<select className="input" value={quality} onChange={(e) => set({ quality: e.target.value as typeof quality })}><option value="auto">Automatic</option><option value="high">High: soft shadows and glow</option><option value="low">Low: fastest</option></select></label>
         <label className="field">Motion<select className="input" value={motion} onChange={(e) => set({ motion: e.target.value as typeof motion })}><option value="system">Match my device</option><option value="reduced">Reduced</option></select><small>Reduced stops the homepage room from swaying and makes camera moves instant.</small></label>
-        <div className="field">Your character<div><button className="button button--plain stepped" aria-haspopup="dialog" onClick={() => setDressing(true)}><Icon name="shirt" />Change your character</button></div><small>This is who walks around when you play a world.</small></div>
+        <div className="field">Your character<div><button className="button button--plain soft" aria-haspopup="dialog" onClick={() => setDressing(true)}><Icon name="shirt" />Change your character</button></div><small>This is who walks around when you play a world.</small></div>
         <SoundField />
         <ShortcutField />
         <section id="privacy" className="settings__privacy"><h2>Privacy choices</h2><ConsentFields /></section>

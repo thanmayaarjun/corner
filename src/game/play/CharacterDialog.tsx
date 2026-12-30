@@ -25,7 +25,7 @@ export default function CharacterDialog({ onClose }: { onClose: () => void }) {
           <CharacterPreview character={who} turn={turn} onTurn={setTurn} />
           <div className="wardrobe__turn">
             <button className="icon-button" aria-label="Turn left" title="Turn left" onClick={() => setTurn(turn - 45)}><Icon name="orbitLeft" /></button>
-            <button className="button button--plain button--small stepped" onClick={() => set({ character: randomCharacter() })}><Icon name="shuffle" size={18} />Surprise me</button>
+            <button className="button button--plain button--small soft" onClick={() => set({ character: randomCharacter() })}><Icon name="shuffle" size={18} />Surprise me</button>
             <button className="icon-button" aria-label="Turn right" title="Turn right" onClick={() => setTurn(turn + 45)}><Icon name="orbitRight" /></button>
           </div>
         </div>
@@ -39,8 +39,8 @@ export default function CharacterDialog({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       <div className="dialog__actions">
-        <button className="button button--quiet stepped" disabled={!saved} onClick={() => set({ character: null })}>Reset</button>
-        <button className="button button--main stepped" onClick={onClose}>Done</button>
+        <button className="button button--quiet soft" disabled={!saved} onClick={() => set({ character: null })}>Reset</button>
+        <button className="button button--main soft" onClick={onClose}>Done</button>
       </div>
     </Dialog>
   );

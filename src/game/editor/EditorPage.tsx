@@ -122,10 +122,10 @@ export function Component() {
   const getTools = useCallback(() => tools.current, []);
   const getEngine = useCallback(() => engine.current, []);
 
-  const leave = async (to: string) => { if (useEditor.getState().pictureState !== 'fresh') await picture(); navigate(to); };
+  const leave = async (to: string) => { if (useEditor.getState().pictureState !== 'fresh') await picture(); navigate(to, { viewTransition: true }); };
 
   if (problem) return (
-    <main className="editor editor--message"><h1>This world is gone</h1><p>{problem}</p><div className="dialog__actions"><Link className="button button--main stepped" to="/worlds">Go to My Worlds</Link></div></main>
+    <main className="editor editor--message"><h1>This world is gone</h1><p>{problem}</p><div className="dialog__actions"><Link viewTransition className="button button--main soft" to="/worlds">Go to My Worlds</Link></div></main>
   );
   if (!world || world.id !== id) return <main className="editor"><Loading label="Opening your world" /></main>;
 
@@ -141,11 +141,11 @@ export function Component() {
           <input className="topbar__name" aria-label="World name" value={world.name} maxLength={60} onChange={(e) => edit('name', (w) => ({ ...w, name: e.target.value }))} onBlur={(e) => { if (!e.target.value.trim()) edit('name', (w) => ({ ...w, name: 'Untitled world' })); }} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
           <button className="icon-button" aria-label="Editor settings" title="Editor settings" onClick={() => setSettings(true)}><Icon name="settings" /></button>
         </div>
-        <div className="mode stepped" role="group" aria-label="Mode"><button aria-pressed="true" aria-label="Edit"><Icon name="edit" size={16} /><span>Edit</span></button><button aria-pressed="false" aria-label="Play" onClick={() => void leave(`/play/${world.id}`)}><Icon name="play" size={16} /><span>Play</span></button></div>
+        <div className="mode soft" role="group" aria-label="Mode"><button aria-pressed="true" aria-label="Edit"><Icon name="edit" size={16} /><span>Edit</span></button><button aria-pressed="false" aria-label="Play" onClick={() => void leave(`/play/${world.id}`)}><Icon name="play" size={16} /><span>Play</span></button></div>
         <div className="topbar__side topbar__side--end">
           <button className="icon-button" aria-label="Undo" title="Undo" disabled={!past.length} onClick={undo}><Icon name="undo" /></button>
           <button className="icon-button" aria-label="Redo" title="Redo" disabled={!future.length} onClick={redo}><Icon name="redo" /></button>
-          <button className="button button--main button--small stepped topbar__save" title="Download this world (⌘S)" aria-label="Download this world" onClick={downloadNow}><Icon name="download" size={18} /><span>Download</span></button>
+          <button className="button button--main button--small soft topbar__save" title="Download this world (⌘S)" aria-label="Download this world" onClick={downloadNow}><Icon name="download" size={18} /><span>Download</span></button>
         </div>
       </header>
 
@@ -157,11 +157,11 @@ export function Component() {
         {panels.right && !(compact && linking) && (chosen.length ? <ObjectInspector objects={chosen} tools={getTools} onClose={closeRight} /> : <RoomInspector world={world} onClose={closeRight} />)}
         {item && <div className="placing" role="status"><span><strong>{item.name}</strong> {compact ? 'Tap where it should go.' : `Click to place it.${item.mount === 'floor' ? ' R turns it.' : ''} Hold Shift to place several.`}</span><button className="icon-button" aria-label="Stop placing" title="Stop placing (Esc)" onClick={() => setPlacing(null)}><Icon name="close" /></button></div>}
         {linking && <div className="placing" role="status"><span>{compact ? 'Tap' : 'Click'} the object this should act on.</span><button className="icon-button" aria-label="Stop choosing" title="Stop choosing (Esc)" onClick={() => useEditor.getState().setLinking(null)}><Icon name="close" /></button></div>}
-        {!panels.left && !(compact && panels.right) && <button className="opener opener--left stepped" onClick={() => show('left')}><Icon name="plus" /><span>Things</span></button>}
-        {!panels.right && !(compact && panels.left) && <button className="opener opener--right stepped" onClick={() => show('right')}><Icon name={chosen.length ? 'settings' : 'room'} /><span>{chosen.length ? 'Details' : 'Room'}</span></button>}
+        {!panels.left && !(compact && panels.right) && <button className="opener opener--left soft" onClick={() => show('left')}><Icon name="plus" /><span>Things</span></button>}
+        {!panels.right && !(compact && panels.left) && <button className="opener opener--right soft" onClick={() => show('right')}><Icon name={chosen.length ? 'settings' : 'room'} /><span>{chosen.length ? 'Details' : 'Room'}</span></button>}
 
         {!(compact && (panels.left || panels.right)) && (
-          <div className="dock stepped" role="toolbar" aria-label="Tools">
+          <div className="dock soft" role="toolbar" aria-label="Tools">
             {!compact && <>
               {handleTools}
               <button aria-label="Snap to grid" data-tip="Snap to grid" aria-pressed={snap} onClick={() => setSnap(!snap)}><Icon name="snap" /></button>
