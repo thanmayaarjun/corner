@@ -33,7 +33,7 @@ src/
 
 The way in is `/` (one screen), `/start` (furnished or empty), `/start/:room` (colors), then `/editor/new`. The first three hide the site header and footer, so they carry their own links.
 
-The interface is frosted glass; the worlds and the logo stay voxels. The `--glass`, `--frost`, `--rim` and `--float` values in `base.css` make it. Their tints keep text readable over any world, so check contrast before thinning them. `Backdrop.tsx` draws the spheres. Cards on scrolling pages are see-through but not frosted, because a dozen live blurs is slow. Links pass `viewTransition` to fade between screens, and `glide()` does the same for a change within one. An element with `backdrop-filter` traps `position: fixed` children, so floating tips are rendered in `body`.
+The interface is frosted glass; the worlds and the logo stay voxels. The `--glass`, `--frost`, `--rim` and `--float` values in `base.css` make it. Their tints keep text readable over any world, so check contrast before thinning them. `Backdrop.tsx` draws the soft color behind the reading pages; the homepage and the two steps use `Ombre.tsx`, three very large glows that drift slowly. Its colors are `--c1` to `--c3` in `website.css`, set per time of day. The homepage room uses the engine's `transparent` option so the blend shows around it. Cards on scrolling pages are see-through but not frosted, because a dozen live blurs is slow. Links pass `viewTransition` to fade between screens, and `glide()` does the same for a change within one. An element with `backdrop-filter` traps `position: fixed` children, so floating tips are rendered in `body`.
 
 ## Decisions
 

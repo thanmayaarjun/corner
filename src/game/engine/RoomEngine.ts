@@ -21,6 +21,8 @@ export interface EngineOptions {
   /** Hero mode: gentle idle sway, no zoom or pan, page scrolling stays intact. */
   showcase?: boolean;
   reducedMotion?: boolean;
+  /** Leaves the background empty, so the page shows around the room. */
+  transparent?: boolean;
   /** Play view: editor aids such as the grid are never drawn. */
   play?: boolean;
   /** Pixels covered by side panels, so the room is framed in the free space. */
@@ -114,7 +116,7 @@ export class RoomEngine {
     this.auto = (options.quality ?? 'auto') === 'auto';
     this.quality = options.quality === 'low' || (this.auto && window.innerWidth < 720) ? 'low' : 'high';
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: !!options.transparent, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     // Turning the camera doesn't change any shadow, so they are redrawn only when something in the room does.
@@ -401,7 +403,7 @@ export class RoomEngine {
     this.sky?.dispose();
     this.sky = id === 'plain' ? undefined : paintSky(id, env.background);
     if (this.sky) fitSky(this.sky, this.camera.aspect);
-    this.scene.background = this.sky ?? new THREE.Color(env.background);
+    this.scene.background = this.options.transparent ? null : this.sky ?? new THREE.Color(env.background);
   }
 
   // ---- camera ------------------------------------------------------------
@@ -491,6 +493,8 @@ export class RoomEngine {
     this.ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1.5, rings: 2, samples: 16 });
     this.composer.addPass(new ScenePass(this.scene, this.camera, this.ao));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.3, 0.55, 0.98);
+    // The glow normally makes the whole picture solid. Adding only its color keeps an empty background empty.
+    if (this.options.transparent) Object.assign(this.bloom.blendMaterial, { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
     if (this.world) this.applyLighting(this.world.environment);

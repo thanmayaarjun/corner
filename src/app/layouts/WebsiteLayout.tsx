@@ -27,7 +27,7 @@ export function WebsiteLayout() {
   }, [pathname]);
   return (
     <div className="site">
-      {!bare && <Backdrop still />}
+      {!bare && <Backdrop />}
       {!bare && <><a className="skip" href="#content">Skip to content</a>
       <header className="nav">
         <Link viewTransition className="nav__logo" to="/" aria-label="corner home"><Wordmark height={22} /></Link>

@@ -2,8 +2,8 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { THEMES } from '@/shared/data/environments';
 import { worldThumbnail } from '@/shared/data/samples';
 import { useTitle } from '@/shared/hooks';
-import { Backdrop } from '../components/Backdrop';
 import { EmptyRoom } from '../components/EmptyRoom';
+import { Ombre } from '../components/Ombre';
 
 /** Two quick picks between the homepage and the editor. Every choice is a link, so one click moves on and Back works. */
 export function Component() {
@@ -12,7 +12,7 @@ export function Component() {
   if (room && room !== 'furnished' && room !== 'empty') return <Navigate to="/start" replace />;
   return (
     <div className="start">
-      <Backdrop />
+      <Ombre hour="night" />
       <Link viewTransition className="start__back button button--small soft" to={room ? '/start' : '/'}>Back</Link>
       <header className="start__label"><p>Step {room ? 2 : 1} of 2</p>
       <h1>{room ? 'Choose your colors' : 'Choose your room'}</h1></header>

@@ -32,7 +32,7 @@ export function HeroRoom({ hour }: { hour: Hour }) {
   return (
     <div className="hero__room">
       {!ready && <img src={poster} alt="" width={1200} height={900} fetchPriority="high" />}
-      <Suspense fallback={null}><RoomView world={world} showcase quality={quality} reducedMotion={reducedMotion} onReady={(e) => setReady(!!e)} label="A small voxel bedroom with a clover rug, ivy and a sleeping cat. Drag to turn it." /></Suspense>
+      <Suspense fallback={null}><RoomView world={world} showcase transparent quality={quality} reducedMotion={reducedMotion} onReady={(e) => setReady(!!e)} label="A small voxel bedroom with a clover rug, ivy and a sleeping cat. Drag to turn it." /></Suspense>
     </div>
   );
 }

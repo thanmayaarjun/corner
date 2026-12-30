@@ -9,7 +9,7 @@ interface Props extends EngineOptions {
 }
 
 /** React wrapper around RoomEngine. Safe under StrictMode's double mount. */
-export default function RoomView({ world, label, onReady, quality = 'auto', showcase, reducedMotion, play, inset = 0, insetBottom = 0 }: Props) {
+export default function RoomView({ world, label, onReady, quality = 'auto', showcase, reducedMotion, transparent, play, inset = 0, insetBottom = 0 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<RoomEngine | null>(null);
   const [failed, setFailed] = useState(false);
@@ -17,7 +17,7 @@ export default function RoomView({ world, label, onReady, quality = 'auto', show
   const [attempt, setAttempt] = useState(0);
 
   const start = useEffectEvent(() => {
-    const e = new RoomEngine(host.current!, { quality, showcase, reducedMotion, play, inset, insetBottom, onLost: () => { if (attempt < 3) setTimeout(() => setAttempt(attempt + 1), 300); else setFailed(true); } });
+    const e = new RoomEngine(host.current!, { quality, showcase, reducedMotion, transparent, play, inset, insetBottom, onLost: () => { if (attempt < 3) setTimeout(() => setAttempt(attempt + 1), 300); else setFailed(true); } });
     e.setWorld(world);
     return e;
   });

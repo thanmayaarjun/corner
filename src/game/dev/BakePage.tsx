@@ -63,7 +63,7 @@ export default function BakePage() {
       const only = new URLSearchParams(location.search).get('only');
       if (only !== 'worlds') await bakeAssets(log);
       if (only !== 'assets') for (const world of [...SAMPLES.map((s) => s.world), { ...roomAt(OPENING_HOUR), id: 'home-night' }]) {
-        const engine = new RoomEngine(host.current!, { quality: 'high', reducedMotion: true });
+        const engine = new RoomEngine(host.current!, { quality: 'high', reducedMotion: true, transparent: world.id === 'home-night' });
         engine.setWorld(world);
         const t = performance.now();
         const blob = await engine.snapshot(1200, 900);

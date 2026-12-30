@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Wordmark } from '@/shared/components/Wordmark';
 import { useTitle } from '@/shared/hooks';
 import { glide } from '@/shared/utilities/glide';
-import { Backdrop } from '../components/Backdrop';
+import { Ombre } from '../components/Ombre';
 import { HeroRoom, HOURS, OPENING_HOUR } from '../components/HeroRoom';
 
 /** One screen: the room, the name, and the way in. */
@@ -12,11 +12,11 @@ export function Component() {
   const [hour, setHour] = useState(OPENING_HOUR);
   return (
     <div className="landing" data-dark={hour.dark} data-hour={hour.id} style={{ backgroundColor: hour.background }}>
+      <Ombre hour={hour.id} />
       <fieldset className="hours soft"><legend className="sr-only">Time of day in the room</legend>
         {HOURS.map((h) => <label key={h.id}><input type="radio" name="hour" checked={h === hour} onChange={() => glide(() => setHour(h))} /><span>{h.name}</span></label>)}
       </fieldset>
       <HeroRoom hour={hour} />
-      <Backdrop />
       <div className="landing__card">
         <h1><Wordmark height={84} /></h1>
         <p>Build a tiny world and walk around inside.</p>

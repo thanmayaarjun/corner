@@ -92,7 +92,8 @@ Replaces the planned online community, by choice: no database, no login, nothing
 
 ## Done: glass look
 
-- [x] Frosted glass for bars, cards, panels and dialogs, with glossy spheres behind it
+- [x] Frosted glass for bars, cards, panels and dialogs
+- [x] A slow ombre of two to three palette colors behind the homepage and the two steps
 - [x] Screens fade into each other, cards glide in, and buttons respond softly
 - [x] Reduced motion switches the movement off, and reduced transparency makes the glass solid
 
