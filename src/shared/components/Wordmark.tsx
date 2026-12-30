@@ -19,7 +19,7 @@ for (const ch of 'corner') {
 export function Wordmark({ height = 24 }: { height?: number }) {
   return (
     <svg className="wordmark" viewBox={`0 1 ${width - 1} 6`} height={height} role="img" aria-label="corner" shapeRendering="crispEdges">
-      <path d={ink.join('')} fill="currentColor" /><path d={panes.join('')} fill="var(--rose)" />
+      <path d={ink.join('')} fill="currentColor" /><path d={panes.join('')} fill="var(--pink)" />
     </svg>
   );
 }

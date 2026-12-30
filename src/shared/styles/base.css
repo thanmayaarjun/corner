@@ -1,7 +1,7 @@
 :root {
   /* The five brand colors. Everything else is one of these, or a blend of two. */
-  --sky: #c0d6ed; --wine: #40222e; --rose: #8c2f4f; --cream: #fefae0; --cocoa: #1d120e;
-  --ink: var(--cocoa); --ink-2: var(--wine); --paper: var(--cream); --line: color-mix(in srgb, var(--cream), var(--wine) 22%); --mist: color-mix(in srgb, var(--cream), var(--sky) 55%);
+  --sky: #a6c9dd; --wine: #68002c; --pink: #e098ac; --cream: #fff8d5; --cocoa: #441910;
+  --ink: var(--cocoa); --ink-2: color-mix(in srgb, var(--cocoa), var(--cream) 12%); --paper: var(--cream); --line: color-mix(in srgb, var(--cream), var(--cocoa) 22%); --lift: color-mix(in srgb, var(--cocoa), var(--pink) 24%); --mist: color-mix(in srgb, var(--cream), var(--sky) 55%);
   --display: 'Gabarito Variable', system-ui, sans-serif; --body: 'Instrument Sans Variable', system-ui, sans-serif;
   --gutter: clamp(20px, 4.5vw, 72px); --page: 1360px;
   --step-1: .875rem; --step-2: 1rem; --step-3: 1.1875rem; --step-4: 1.5rem; --step-5: clamp(1.9rem, 3.4vw, 2.9rem); --step-6: clamp(3rem, 7vw, 6.25rem);
@@ -16,7 +16,7 @@ img, svg { display: block; } img { max-width: 100%; }
 a { color: inherit; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--focus, var(--rose)); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus, var(--wine)); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Signature: the voxel-stepped corner every room is built with. */
@@ -29,22 +29,22 @@ button { cursor: pointer; }
 }
 .stepped:focus-visible, .stepped :focus-visible { outline-offset: -5px; }
 
-.button { --s: 3px; --focus: var(--sky); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; background: var(--cocoa); color: var(--cream); font: 650 var(--step-2)/1 var(--display); text-decoration: none; white-space: nowrap; box-shadow: inset 0 -4px 0 rgb(254 250 224 / .16); }
-.button:hover { background: var(--wine); } .button:active { box-shadow: inset 0 4px 0 rgb(29 18 14 / .4); padding-top: 3px; }
-.button--main { --focus: var(--cream); background: var(--rose); box-shadow: inset 0 -4px 0 var(--wine); } .button--main:hover { background: color-mix(in srgb, var(--rose), var(--cream) 14%); }
-.button--quiet { --focus: var(--rose); background: var(--cream); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(64 34 46 / .16); } .button--quiet:hover { background: var(--mist); }
-.button--plain { --focus: var(--rose); background: var(--sky); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(64 34 46 / .18); } .button--plain:hover { background: color-mix(in srgb, var(--sky), var(--wine) 14%); }
-.button--danger { --focus: var(--cream); background: var(--rose); } .button--danger:hover { background: var(--wine); }
-/* Rose gets lost on the dark colors, so the main button turns sky there. */
-:is(.nav, .topbar, .start, .finish, .editor--message, .landing[data-dark=true]) .button--main { --focus: var(--cocoa); background: var(--sky); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(64 34 46 / .3); } :is(.nav, .topbar, .start, .finish, .editor--message, .landing[data-dark=true]) .button--main:hover { background: var(--cream); }
+.button { --s: 3px; --focus: var(--sky); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; background: var(--cocoa); color: var(--cream); font: 650 var(--step-2)/1 var(--display); text-decoration: none; white-space: nowrap; box-shadow: inset 0 -4px 0 rgb(255 248 213 / .16); }
+.button:hover { background: var(--lift); } .button:active { box-shadow: inset 0 4px 0 rgb(68 25 16 / .4); padding-top: 3px; }
+.button--main { --focus: var(--wine); background: var(--pink); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(104 0 44 / .32); } .button--main:hover { background: color-mix(in srgb, var(--pink), var(--cream) 40%); }
+.button--quiet { --focus: var(--wine); background: var(--cream); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(104 0 44 / .16); } .button--quiet:hover { background: var(--mist); }
+.button--plain { --focus: var(--wine); background: var(--sky); color: var(--ink); box-shadow: inset 0 -4px 0 rgb(104 0 44 / .18); } .button--plain:hover { background: color-mix(in srgb, var(--sky), var(--wine) 14%); }
+.button--danger { --focus: var(--cream); background: var(--wine); } .button--danger:hover { background: var(--lift); }
+/* On the pink evening homepage the main button turns red instead. */
+.landing[data-hour=golden] .button--main { --focus: var(--cream); background: var(--wine); color: var(--cream); box-shadow: inset 0 -4px 0 rgb(68 25 16 / .5); } .landing[data-hour=golden] .button--main:hover { background: var(--lift); }
 .button--large { min-height: 58px; padding: 0 30px; font-size: var(--step-3); --s: 4px; } .button--small { min-height: 36px; padding: 0 14px; font-size: .9375rem; }
 .button:disabled { opacity: .5; cursor: default; }
-.icon-button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; flex: none; } .icon-button:hover { background: rgb(140 47 79 / .16); }
+.icon-button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; flex: none; } .icon-button:hover { background: rgb(224 152 172 / .4); }
 
 .field { display: grid; gap: 6px; font-weight: 600; } .field small { font-weight: 400; color: var(--ink-2); }
 .input { width: 100%; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--cream); font-weight: 400; }
 
-.dialog { width: min(560px, calc(100vw - 32px)); padding: 0; border: 0; background: none; color: var(--ink); overflow: visible; margin: auto; } .dialog::backdrop { background: rgb(29 18 14 / .66); }
+.dialog { width: min(560px, calc(100vw - 32px)); padding: 0; border: 0; background: none; color: var(--ink); overflow: visible; margin: auto; } .dialog::backdrop { background: rgb(68 25 16 / .66); }
 .dialog__body { background: var(--paper); padding: 24px; display: grid; gap: 18px; } .dialog__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .dialog__head h2 { font-size: var(--step-4); }
 .dialog__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 
@@ -56,6 +56,6 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 [data-motion=reduced] *, [data-motion=reduced] *::before, [data-motion=reduced] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-.range { display: flex; align-items: center; gap: 14px; font-weight: 400; } .range input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--rose); cursor: pointer; } .range output { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.range { display: flex; align-items: center; gap: 14px; font-weight: 400; } .range input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--wine); cursor: pointer; } .range output { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
 .error-page { display: grid; justify-items: center; align-content: center; gap: 16px; min-height: 100vh; padding: 32px; text-align: center; } .error-page p { max-width: 48ch; } .error-page .dialog__actions { justify-content: center; }
-.check { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; cursor: pointer; } .check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--rose); } .check small { display: block; margin-top: 2px; font-weight: 400; color: var(--ink-2); }
+.check { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; cursor: pointer; } .check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--wine); } .check small { display: block; margin-top: 2px; font-weight: 400; color: var(--ink-2); }

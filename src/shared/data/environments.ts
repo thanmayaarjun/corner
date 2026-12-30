@@ -14,7 +14,7 @@ const theme = (id: string, name: string, background: string, l: [string, WallPat
 });
 
 export const THEMES: Theme[] = [
-  theme('clover', 'Clover Morning', '#c0d6ed', ['#f1e6d2', 'panel'], ['#f6ecd9', 'plain'], ['#c79b69', 'planks']),
+  theme('clover', 'Clover Morning', '#a6c9dd', ['#f1e6d2', 'panel'], ['#f6ecd9', 'plain'], ['#c79b69', 'planks']),
   theme('sherbet', 'Sherbet', '#bfe0dc', ['#f7bfae', 'plain'], ['#fbdc9c', 'plain'], ['#f4eadb', 'checker']),
   theme('botanist', 'Botanist', '#dfe7ee', ['#e9e0cd', 'botanical'], ['#e9e0cd', 'botanical'], ['#d4ac7a', 'planks']),
   theme('ember', 'Ember', '#1d1416', ['#c8622f', 'plain'], ['#e0a441', 'plain'], ['#5e2f28', 'planks']),

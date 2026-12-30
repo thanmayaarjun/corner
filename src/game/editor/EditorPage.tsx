@@ -100,7 +100,7 @@ export function Component() {
     return () => window.removeEventListener('keydown', onKey);
   }, [downloadNow, undo, redo, toggleGrid, setTool, setPlacing, select, duplicate, remove]);
 
-  const background = world?.environment.background ?? '#40222e';
+  const background = world?.environment.background ?? '#68002c';
   const theme = useMemo(() => panelTheme(background), [background]);
   // Focus moves to the button that brings the panel back.
   const closed = (side: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(`.opener--${side}`)?.focus());

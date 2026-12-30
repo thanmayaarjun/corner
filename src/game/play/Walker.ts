@@ -18,7 +18,7 @@ export class Walker {
   private swing = 0;
   private falling = 0;
   /** Seen through furniture, so the character never gets lost. */
-  private outline = new THREE.MeshBasicMaterial({ color: 0xc0d6ed, depthFunc: THREE.GreaterDepth, depthWrite: false });
+  private outline = new THREE.MeshBasicMaterial({ color: 0xa6c9dd, depthFunc: THREE.GreaterDepth, depthWrite: false });
   onStep?: () => void;
 
   constructor(private solids: Solids, start: THREE.Vector3, facing: number, who: Character, material: THREE.Material[]) {

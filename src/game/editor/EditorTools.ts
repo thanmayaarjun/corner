@@ -13,7 +13,7 @@ import { useEditor } from './editorStore';
 import { boundsOf, poseMatrix, solvePlacement, tidy, TURN_ORDER, type Pose } from './placement';
 
 const CLICK_SLOP = 5;
-const EDGE = 0x1d120e, SELECTED = 0xc0d6ed, HOVERED = 0xfefae0, LINKED = 0x8c2f4f;
+const EDGE = 0x441910, SELECTED = 0xa6c9dd, HOVERED = 0xfff8d5, LINKED = 0xe098ac;
 
 interface Down { x: number; y: number; id?: string; moved: boolean; draggable: boolean; shift: boolean }
 interface Drag { start: WorldObject[]; lead: WorldObject; offset: THREE.Vector2; box: THREE.Box3; group: string; plane?: THREE.Plane; grab?: THREE.Vector3 }
@@ -56,7 +56,7 @@ export class EditorTools {
     cube.dispose(); edges.dispose();
 
     this.gizmo = new TransformControls(engine.camera, engine.canvas);
-    this.gizmo.setColors(0xff5a4a, 0x1fe07a, 0x4d8dff, 0xfefae0);
+    this.gizmo.setColors(0xff5a4a, 0x1fe07a, 0x4d8dff, 0xfff8d5);
     this.gizmo.setSize(0.85);
     this.pivot.rotation.order = TURN_ORDER;
     this.scene.add(this.pivot, this.gizmo.getHelper());

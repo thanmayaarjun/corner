@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { contrast } from '@/shared/utilities/color';
 
-const CREAM = '#fefae0', COCOA = '#1d120e';
+const CREAM = '#fff8d5', COCOA = '#441910';
 
 /**
  * A world's background can be any color, so whatever sits straight on it (the

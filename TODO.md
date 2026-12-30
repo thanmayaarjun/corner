@@ -88,6 +88,7 @@ Replaces the planned online community, by choice: no database, no login, nothing
 
 - [x] The homepage is one screen: the room, the name and two buttons
 - [x] Two quick picks, room then colors, lead from there to the editor
+- [x] New five-color palette: Crystal Blue, Beet Red, Sea Pink, Lemon Icing and Rum Raisin
 
 ## Before publishing
 

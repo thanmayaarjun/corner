@@ -102,7 +102,7 @@ Editing and playing share one document and one engine. `play/PlaySession.ts` bri
 
 ## Colors
 
-The five brand colors are at the top of `shared/styles/base.css`: sky `#c0d6ed`, wine `#40222e`, rose `#8c2f4f`, cream `#fefae0` and cocoa `#1d120e`. Everything else in the interface is one of them, or a blend of two. Pages are cream, bars and text are cocoa, and the main button is rose. Rose is hard to see on the dark colors, so the main button turns sky there. Objects and worlds use any color they like.
+The five brand colors are at the top of `shared/styles/base.css`: sky `#a6c9dd`, wine `#68002c`, pink `#e098ac`, cream `#fff8d5` and cocoa `#441910`. Pink is only a background or an accent: cream text on it, or pink text on cream, is too faint to read. Everything else in the interface is one of them, or a blend of two. Pages are cream, bars and text are cocoa, and the main button is pink with cocoa text. On the pink evening homepage it turns wine. Wine and cocoa are almost equally dark, so hover states on cocoa use the `--lift` blend. Objects and worlds use any color they like.
 
 ## Legal pages and consent
 

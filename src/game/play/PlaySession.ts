@@ -96,7 +96,7 @@ export class PlaySession {
     engine.keepApart(this.restless());
     if (this.view.walking) this.addWalker();
 
-    this.marker = new THREE.Mesh(markerShape(), new THREE.MeshBasicMaterial({ color: 0xfefae0 }));
+    this.marker = new THREE.Mesh(markerShape(), new THREE.MeshBasicMaterial({ color: 0xfff8d5 }));
     this.marker.visible = false;
     this.overlay.add(this.marker);
     engine.setOverlay({ scene: this.overlay, update: () => {} });

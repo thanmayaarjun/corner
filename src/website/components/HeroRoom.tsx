@@ -10,9 +10,9 @@ const poster = worldThumbnail('home-night');
 
 /** The page's light switch: changing the hour changes the room and the page around it. */
 export const HOURS = [
-  { id: 'bright', name: 'Morning', background: '#c0d6ed', dark: false },
-  { id: 'golden', name: 'Evening', background: '#8c2f4f', dark: true },
-  { id: 'night', name: 'Night', background: '#40222e', dark: true },
+  { id: 'bright', name: 'Morning', background: '#a6c9dd', dark: false },
+  { id: 'golden', name: 'Evening', background: '#e098ac', dark: false },
+  { id: 'night', name: 'Night', background: '#68002c', dark: true },
 ] satisfies { id: LightingId; name: string; background: string; dark: boolean }[];
 export type Hour = (typeof HOURS)[number];
 /** What visitors see first. The picture shown while the 3D loads is of this hour. */

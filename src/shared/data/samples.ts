@@ -126,7 +126,7 @@ export const SAMPLES: SampleWorld[] = [
       right('clock', 40, 46), left('painting-hills', 18, 38, { frame: '#ef8f6f' }),
     ]),
   make('toadstool-hollow', 'Toadstool Hollow', 'Fantasy Worlds', 'Someone very small has excellent taste in lighting.',
-    environmentFromTheme('meadow', { background: '#40222e', lighting: 'night', leftWall: { color: '#4c7a63', pattern: 'plain' }, rightWall: { color: '#5a876b', pattern: 'botanical' }, floor: { color: '#5b9150', pattern: 'grass' } }), [
+    environmentFromTheme('meadow', { background: '#68002c', lighting: 'night', leftWall: { color: '#4c7a63', pattern: 'plain' }, rightWall: { color: '#5a876b', pattern: 'botanical' }, floor: { color: '#5b9150', pattern: 'grass' } }), [
       left('door-arch', 24, 0, { door: '#a8683f', frame: '#7f8f6a' }), left('ivy-curtain', -16, 38), right('ivy-curtain', 20, 38), right('window-arch-night', -18, 16, { frame: '#b9c39a' }), right('fairy-lights', 0, 66), left('fairy-lights', 6, 66),
       at('desk-mushroom', -22, -24), at('lamp-mushroom', -23, -25, 0, 17), at('book-stack', -6, -30, 20), at('mushroom-cluster', 34, -34), at('mushroom-cluster', 40, 22, 0, 0, { cap: '#7fa6e0' }), at('glow-crystal', 14, -38), at('lamp-lily', -40, -2),
       at('rug-leaf', 6, 10, -40), at('pouf', 24, 6, 0, 0, { fabric: '#c9566a' }), at('flowers-wild', -20, 34), at('flowers-wild', 26, 36), at('rock-mossy', -40, 42, 40), at('tree-blossom', 37, -4), at('cat', 4, 10, -20, 1, { fur: '#8f8798' }),

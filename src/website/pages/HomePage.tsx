@@ -12,7 +12,7 @@ export function Component() {
   useTitle();
   const [hour, setHour] = useState(OPENING_HOUR);
   return (
-    <div className="landing" data-dark={hour.dark} style={{ background: hour.background }}>
+    <div className="landing" data-dark={hour.dark} data-hour={hour.id} style={{ background: hour.background }}>
       {hour.id === 'night' && <svg className="landing__stars" aria-hidden="true" shapeRendering="crispEdges">{STARS.map(([x, y, s]) => <svg key={`${x}-${y}`} x={`${x}%`} y={`${y}%`} width={s * 5} height={s * 5} viewBox="0 0 5 5"><path d="M2 0h1v2h2v1H3v2H2V3H0V2h2z" fill="currentColor" /></svg>)}</svg>}
       <fieldset className="hours stepped"><legend className="sr-only">Time of day in the room</legend>
         {HOURS.map((h) => <label key={h.id}><input type="radio" name="hour" checked={h === hour} onChange={() => setHour(h)} /><span>{h.name}</span></label>)}
